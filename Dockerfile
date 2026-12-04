@@ -41,7 +41,6 @@ RUN echo "deb http://deb.debian.org/debian bookworm contrib" >> /etc/apt/sources
 # Install runtime dependencies:
 # - nodejs: Node.js runtime
 # - libreoffice-writer-nogui: LibreOffice without GUI for document conversion (from backports)
-# - libreoffice-java-common: Java support for LibreOffice (from backports, kept in step with core)
 # - ghostscript: PDF processing
 # - fonts-dejavu fonts-liberation: Common fonts
 # - fonts-noto-cjk: Japanese regular/bold fallback when licensed Meiryo UI files are unavailable
@@ -53,7 +52,6 @@ RUN apt-get update && \
     echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections && \
     apt-get install -y -t bookworm-backports \
         libreoffice-writer-nogui \
-        libreoffice-java-common \
         && \
     apt-get install -y \
         nodejs \
